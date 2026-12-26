@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d1c">
+<title>LoveMind AI | Ton coach relationnel</title>
+<style>
+:root{--bg:#100d1c;--panel:#1a1629;--panel2:#211b34;--text:#f7f2ff;--muted:#b9afca;--pink:#ff6b9d;--violet:#a88bff;--line:#39304d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 5%,#382044 0,transparent 28%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}
+header{max-width:1120px;margin:auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.25rem;font-weight:850;letter-spacing:-.5px}.logo span{color:var(--pink)}
+nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:.92rem}nav a:hover{color:white}
+main{max-width:1120px;margin:auto;padding:52px 24px 80px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:45px 0 70px}
+.pill{display:inline-block;border:1px solid #60405c;background:#2a1c35;color:#ffc1d6;padding:7px 12px;border-radius:30px;font-size:.8rem}
+h1{font-size:clamp(2.6rem,6vw,4.7rem);line-height:1.04;letter-spacing:-2.5px;margin:20px 0}
+.gradient{background:linear-gradient(90deg,var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:1.1rem;max-width:580px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+button,.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:750;font-size:.95rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.primary{background:linear-gradient(100deg,var(--pink),#b28bff);color:#180f23}.secondary{background:#282139;color:white;border:1px solid var(--line)}
+.hero-card{background:linear-gradient(150deg,#29203b,#191426);border:1px solid #493651;border-radius:24px;padding:25px;box-shadow:0 25px 70px #0005}
+.chat-top{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:17px}
+.avatar{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--pink),var(--violet));display:grid;place-items:center;font-size:1.25rem}
+.chat-top small{display:block;color:#a99ebd}.bubble{padding:14px 16px;border-radius:16px;margin:17px 0;max-width:92%;font-size:.94rem}
+.bot{background:#2b243b;color:#f5efff;border-top-left-radius:4px}.you{background:#59304c;margin-left:auto;border-top-right-radius:4px}
+.section-title{text-align:center;margin:15px 0 32px}.section-title h2{font-size:2rem;margin:0 0 8px}.section-title p{color:var(--muted);margin:0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.feature .emoji{font-size:1.6rem}.feature h3{margin:12px 0 6px}.feature p{margin:0;color:var(--muted);font-size:.93rem}
+.coach{margin-top:76px;background:linear-gradient(145deg,#211a32,#171222);border:1px solid #4b3b5e;border-radius:24px;padding:28px}
+.coach h2{margin:0 0 6px}.coach>p{color:var(--muted);margin-top:0}
+label{display:block;margin:18px 0 8px;font-weight:700;font-size:.92rem}
+select,textarea{width:100%;background:#100d1c;border:1px solid #4a405b;color:white;border-radius:12px;padding:13px;font:inherit}
+textarea{min-height:110px;resize:vertical}
+#result{display:none;margin-top:20px;padding:18px;border-radius:14px;background:#30243c;border:1px solid #62455f;white-space:pre-wrap}
+.note{font-size:.82rem;color:#a99ebd;margin-top:14px}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:#a99ebd;font-size:.84rem}
+@media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:25px}.features{grid-template-columns:1fr}.hero-card{max-width:520px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">♡ LoveMind<span> AI</span></div>
+  <nav><a href="#fonctions">Fonctionnalités</a><a href="#coach">Essayer le coach</a></nav>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <span class="pill">✨ Ton espace pour mieux communiquer</span>
+    <h1>Les relations deviennent plus <span class="gradient">simples.</span></h1>
+    <p class="lead">Des idées, des mots et des conseils pour mieux communiquer, prendre confiance et construire des relations respectueuses.</p>
+    <div class="actions">
+      <a class="btn primary" href="#coach">Essayer gratuitement <span>→</span></a>
+      <a class="btn secondary" href="#fonctions">Découvrir</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="chat-top"><div class="avatar">♡</div><div><strong>LoveMind Coach</strong><small>Assistant de démonstration</small></div></div>
+    <div class="bubble you">Je ne sais pas comment relancer une conversation.</div>
+    <div class="bubble bot">Tu peux rester naturel et montrer un intérêt sincère. Par exemple : « Hey, j’ai repensé à ce que tu racontais sur [sujet]. Ça s’est passé comment finalement ? »</div>
+    <div class="bubble bot">Le meilleur message est celui qui te ressemble. Pas besoin de jouer un rôle. ✨</div>
+  </div>
+</section>
+<section id="fonctions">
+  <div class="section-title"><h2>Un coup de pouce au quotidien</h2><p>Des outils simples pour communiquer avec authenticité.</p></div>
+  <div class="features">
+    <article class="feature"><div class="emoji">💬</div><h3>Idées de messages</h3><p>Trouve une façon naturelle de démarrer ou relancer une conversation.</p></article>
+    <article class="feature"><div class="emoji">🧭</div><h3>Conseils relationnels</h3><p>Prends du recul, exprime tes limites et écoute celles des autres.</p></article>
+    <article class="feature"><div class="emoji">🌱</div><h3>Confiance en soi</h3><p>Prépare ce que tu souhaites dire sans te transformer en quelqu’un d’autre.</p></article>
+  </div>
+</section>
+<section class="coach" id="coach">
+  <h2>Essaie le coach LoveMind</h2>
+  <p>Choisis une situation et décris-la. Cette démo fonctionne directement dans ton navigateur.</p>
+  <label for="topic">De quoi as-tu besoin ?</label>
+  <select id="topic">
+    <option value="start">Démarrer une conversation</option>
+    <option value="relance">Relancer sans insister</option>
+    <option value="clarifier">Exprimer ce que je ressens</option>
+    <option value="limites">Poser une limite avec respect</option>
+    <option value="confiance">Prendre confiance</option>
+  </select>
+  <label for="details">Ta situation (évite les informations personnelles)</label>
+  <textarea id="details" placeholder="Exemple : On a parlé de musique hier et j'aimerais reprendre la conversation..."></textarea>
+  <div class="actions"><button class="primary" id="generate">Générer une idée ✨</button><button class="secondary" id="clear">Effacer</button></div>
+  <div id="result" aria-live="polite"></div>
+  <p class="note">Démo gratuite : les réponses sont des modèles pré-écrits, pas une véritable IA. Ne partage pas de données privées ou sensibles.</p>
+</section>
+</main>
+<footer>© 2026 LoveMind AI · Démo de présentation · Respect, authenticité et bienveillance.</footer>
+<script>
+const templates={
+start:"Tu peux commencer simplement : « Salut ! Je me suis souvenu de notre discussion sur [sujet]. Tu vas bien ? » Ajoute un détail qui montre que tu as écouté, puis laisse la conversation avancer naturellement.",
+relance:"Tu peux envoyer un seul message léger, sans mettre de pression : « Hey, j'espère que ta semaine se passe bien ! » Ensuite, laisse à l'autre personne le temps et la liberté de répondre.",
+clarifier:"Essaie une phrase en trois temps : « J'apprécie nos échanges. Je voulais te dire que [ce que tu ressens]. Comment tu vois les choses de ton côté ? » Parle en ton nom et accueille la réponse.",
+limites:"Tu peux être clair sans être agressif : « Je comprends ton point de vue, mais je ne suis pas à l'aise avec [situation]. J'aimerais qu'on respecte cette limite. »",
+confiance:"Avant d'écrire, rappelle-toi que tu n'as pas à impressionner à tout prix. Sois curieux, reste toi-même et considère une conversation comme un échange, pas comme un examen."
+};
+document.getElementById('generate').addEventListener('click',()=>{
+ const topic=document.getElementById('topic').value;
+ const details=document.getElementById('details').value.trim();
+ const result=document.getElementById('result');
+ result.textContent=templates[topic]+(details?"\n\nPour ta situation : garde le détail le plus naturel de ton message (« "+details.slice(0,180)+(details.length>180?"…":"")+" ») et personnalise la proposition avec tes propres mots.":"");
+ result.style.display='block';
+});
+document.getElementById('clear').addEventListener('click',()=>{
+ document.getElementById('details').value='';
+ document.getElementById('result').style.display='none';
+});
+</script>
+</body>
+</html>
